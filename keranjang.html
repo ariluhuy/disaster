@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - Modern</title>
+
+    <!-- Font Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+            text-align: center;
+        }
+
+        header {
+            background: #4A4A4A;
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .cart-container {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .cart-item {
+            background: #ffffff;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            opacity: 0.8;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: 0.3s;
+        }
+
+        .btn-primary { background: #27ae60; color: white; }
+        .btn-primary:hover { opacity: 0.8; }
+
+        .btn-secondary { background: #333; color: white; }
+        .btn-secondary:hover { opacity: 0.8; }
+
+        @media print {
+            header, nav, button { display: none; }
+            .cart-container { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Toko Pakaian Online</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="checkout.html">Checkout</a>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        <h2 style="margin-bottom: 20px;">Keranjang Belanja</h2>
+
+        <div id="cart-items"></div>
+
+        <a href="checkout.html">
+            <button class="btn-primary">Checkout</button>
+        </a>
+
+        <button onclick="printResi()" id="printBtn" class="btn-secondary" style="display:none;">Cetak Resi</button>
+
+        <a href="index.html">
+            <button class="btn-secondary">Kembali</button>
+        </a>
+    </main>
+
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let container = document.getElementById('cart-items');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Keranjang kosong. Tambahkan produk terlebih dahulu.</p>';
+                document.getElementById('printBtn').style.display = 'none';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                let div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.name} - <strong>Rp ${item.price}</strong></span>
+                    <button class="delete-btn" onclick="deleteItem(${index})">Hapus</button>
+                `;
+                container.appendChild(div);
+            });
+
+            document.getElementById('printBtn').style.display = 'inline-block';
+        }
+
+        function deleteItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function printResi() {
+            let printContent = `
+                <h2>Resi Toko Pakaian Online</h2>
+                <p>Tanggal: ${new Date().toLocaleDateString()}</p>
+                <div id="cart-items-print">${document.getElementById('cart-items').innerHTML}</div>
+                <p>Terima kasih telah berbelanja!</p>
+            `;
+
+            let area = document.createElement('div');
+            area.innerHTML = printContent;
+            document.body.appendChild(area);
+            window.print();
+            area.remove();
+        }
+
+        loadCart();
+    </script>
+
+</body>
+</html>
