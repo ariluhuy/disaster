@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout Pesanan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0; padding: 0;
+    background: #f0f2f5;
+    display: flex; flex-direction: column;
+    align-items: center;
+}
+header {
+    width: 100%; background: #4A4A4A;
+    color: white; padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+nav a {
+    margin: 0 15px; color: #fff;
+    text-decoration: none; font-weight: 300;
+    transition: .3s;
+}
+nav a:hover { opacity: .7; }
+main {
+    margin-top: 40px; background: white;
+    width: 90%; max-width: 800px;
+    padding: 30px; border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Ringkasan Keranjang */
+.cart-summary {
+    margin: 20px 0; padding: 20px;
+    border-radius: 10px; background: #fafafa;
+    border-left: 4px solid #4CAF50;
+}
+
+input {
+    width: 100%; padding: 12px; margin: 10px 0;
+    border: 1px solid #ccc; border-radius: 8px;
+}
+
+button {
+    padding: 12px 18px; border: none;
+    border-radius: 8px; cursor: pointer;
+    margin: 10px 5px 0 0;
+}
+.btn-primary { background: #4CAF50; color: white; }
+.btn-secondary { background: #333; color: white; }
+.btn-print { background: #2196F3; color: white; }
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Toko Pakaian Online</h1>
+<nav>
+<a href="index.html">Beranda</a>
+<a href="keranjang.html">Keranjang</a>
+<a href="checkout.html">Checkout</a>
+</nav>
+</header>
+
+<main id="content" style="display:none;">
+<h2>Checkout</h2>
+
+<div class="cart-summary" id="cart-summary">
+<h3>Ringkasan Keranjang:</h3>
+<div id="cart-items"></div>
+<p id="total">Total: Rp 0</p>
+</div>
+
+<form id="checkoutForm">
+
+<input type="text" id="nama" placeholder="Nama Lengkap" required>
+
+<!-- ⭐ DITAMBAHKAN: Email pelanggan -->
+<input type="email" id="email" placeholder="Email Pelanggan" required>
+
+<input type="text" id="alamat" placeholder="Alamat" required>
+<input type="text" id="telepon" placeholder="Nomor Telepon" required>
+<input type="text" id="produk" placeholder="Nama Produk yang Dibeli" required>
+
+<button type="submit" class="btn-primary">Selesai Checkout</button>
+</form>
+
+<button onclick="printStruk()" class="btn-print">Cetak Struk</button>
+<a href="index.html"><button class="btn-secondary" type="button">Kembali</button></a>
+
+<p id="success" style="display:none; color:green; font-weight:600; margin-top:15px;">
+    Checkout berhasil! Email terkirim.
+</p>
+</main>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- jsPDF untuk cetak struk -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// INIT EmailJS
+emailjs.init({ publicKey: "OwqJLIIX2iUdYXVN4" });
+
+// Cek login
+if (localStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.href = 'login.html';
+} else {
+    document.getElementById('content').style.display = 'block';
+    loadCart();
+}
+
+// Load keranjang
+function loadCart(){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let cartContainer = document.getElementById('cart-items');
+    let total = 0;
+
+    cartContainer.innerHTML = '';
+
+    cart.forEach(item => {
+        let div = document.createElement('div');
+        div.innerHTML = `<p>${item.name} - Rp ${item.price}</p>`;
+        cartContainer.appendChild(div);
+        total += item.price;
+    });
+
+    document.getElementById('total').innerText = `Total: Rp ${total}`;
+}
+
+// KIRIM EMAIL CHECKOUT
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const data = {
+        nama: document.getElementById('nama').value,
+        email: document.getElementById('email').value, // ⭐ pelanggan
+        alamat: document.getElementById('alamat').value,
+        telepon: document.getElementById('telepon').value,
+        produk: document.getElementById('produk').value,
+        total_belanja: document.getElementById('total').innerText,
+        keranjang: document.getElementById('cart-items').innerText,
+
+        // Email kamu (penerima)
+        to_email: "awrilstudio@gmail.com",
+
+        // ⭐ Membuat "balas ke" menjadi email pelanggan
+        reply_to: document.getElementById('email').value 
+    };
+
+    emailjs.send("service_ly03zse", "template_o8nin7k", data)
+    .then(() => {
+        document.getElementById('success').style.display = "block";
+        alert("Checkout berhasil! Email sudah terkirim ke penjual.");
+    })
+    .catch(err => {
+        alert("Email gagal dikirim: " + JSON.stringify(err));
+    });
+});
+
+// CETAK STRUK PDF
+function printStruk(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.text(
+        `Struk Belanja\n
+Nama: ${document.getElementById('nama').value}
+Email: ${document.getElementById('email').value}
+Alamat: ${document.getElementById('alamat').value}
+Telepon: ${document.getElementById('telepon').value}
+
+Produk:
+${document.getElementById('produk').value}
+
+Keranjang:
+${document.getElementById('cart-items').innerText}
+
+${document.getElementById('total').innerText}
+`, 10, 10);
+
+    doc.save('struk_checkout.pdf');
+}
+</script>
+
+</body>
+</html>
