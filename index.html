@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -178,3 +179,185 @@
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Toko Pakaian</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f4f4f4; 
+        }
+
+        header { 
+            background-color: #333; 
+            color: white; 
+            padding: 15px; 
+            text-align: center; 
+        }
+
+        nav a { 
+            margin: 0 15px; 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold;
+        }
+
+        nav a:hover { text-decoration: underline; }
+
+        /* GRID PRODUK */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .product {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        button {
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #logout { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Toko Pakaian Online</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="#" id="logout" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <main id="content" style="display: none;">
+        <h2 style="text-align:center; margin-top:20px;">Produk Kami</h2>
+
+        <div class="product-container">
+
+    <!-- PRODUK 1 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Baju+Kaos" alt="Baju Kaos">
+        <h3>Baju Kaos</h3>
+        <p>Rp 100.000</p>
+        <a href="detail-baju.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 2 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Celana+Jeans" alt="Celana Jeans">
+        <h3>Celana Jeans</h3>
+        <p>Rp 150.000</p>
+        <a href="detail-celana.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 3 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Kemeja" alt="Kemeja">
+        <h3>Kemeja Slim Fit</h3>
+        <p>Rp 175.000</p>
+        <a href="detail-kemeja.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 4 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Jaket" alt="Jaket">
+        <h3>Jaket Hoodie</h3>
+        <p>Rp 220.000</p>
+        <a href="detail-jaket.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 5 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Rok" alt="Rok">
+        <h3>Rok Panjang</h3>
+        <p>Rp 130.000</p>
+        <a href="detail-rok.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 6 -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Celana+Pendek" alt="Celana Pendek">
+        <h3>Celana Pendek</h3>
+        <p>Rp 90.000</p>
+        <a href="detail-celana-pendek.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 7 (BARU) -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Sweater" alt="Sweater">
+        <h3>Sweater Hangat</h3>
+        <p>Rp 160.000</p>
+        <a href="detail-sweater.html"><button>Lihat Detail</button></a>
+    </div>
+
+    <!-- PRODUK 8 (BARU) -->
+    <div class="product">
+        <img src="https://via.placeholder.com/300x200?text=Jogger" alt="Jogger">
+        <h3>Celana Jogger</h3>
+        <p>Rp 140.000</p>
+        <a href="detail-jogger.html"><button>Lihat Detail</button></a>
+    </div>
+
+</div>
+        </div>
+    </main>
+
+    <script>
+        // Cek login
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            document.getElementById('content').style.display = 'block';
+            document.getElementById('logout').style.display = 'inline';
+        } else {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+</body>
+</html>
+>>>>>>> 88e88afe09587178aa3de6ce76e728e527c4a454
